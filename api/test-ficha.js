@@ -1,7 +1,7 @@
 // Reenvía la ficha del TEST (domicoaching.vercel.app/test) al setter en el VPS.
 // Va por servidor para evitar el aviso de ngrok y CORS en el navegador.
 const DEST = "https://lithely-camailed-brielle.ngrok-free.dev/webhook/domicoaching-test-ficha";
-const CAMPOS = ["nombre", "email", "instagram", "id", "nota", "objetivo", "entrenando", "fallos", "consejos", "_gotcha"];
+const CAMPOS = ["nombre", "email", "instagram", "id", "nota", "objetivo", "entrenando", "fallos", "consejos", "tipo", "cuando", "pago", "whatsapp", "_gotcha"];
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ ok: false });

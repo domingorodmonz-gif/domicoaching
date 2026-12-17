@@ -128,6 +128,8 @@ button:disabled{opacity:.7}
 <script>
 var WA="34614780096",FORM="https://formspree.io/f/meelpppj";
 var IG=(function(){try{var v=(new URLSearchParams(location.search).get("ig")||"").replace(/^@/,"").trim().slice(0,40);if(v&&v.indexOf("{{")<0){localStorage.setItem("dc_ig",v);return v}return localStorage.getItem("dc_ig")||""}catch(e){return ""}})();
+function evento(x){try{fetch("/api/test-ficha",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({tipo:"filtro",id:LID,instagram:IG?"@"+IG:"",email:EMAIL,nombre:nombre,nota:R?R.s+" de 100":""},x))}).catch(function(){})}catch(e){}}
+var EMAIL="";
 var LID=(function(){try{var v=(new URLSearchParams(location.search).get("id")||"").trim();if(/^\d{3,20}$/.test(v)){localStorage.setItem("dc_id",v);return v}return localStorage.getItem("dc_id")||""}catch(e){return ""}})();
 var P=[["¿Qué quieres cambiar?",["Ganar músculo","Bajar grasa y que se me note","Las dos cosas"]],["¿Cuánto llevas entrenando?",["Menos de 1 año","Entre 1 y 3 años","Más de 3 años"]]];
 // pregunta, titulo, por que, que hacer, resumen, peso, area
@@ -166,7 +168,7 @@ $("fx").textContent=n>2?"Dos pesan más que las demás. En tu ficha tienes cuál
 $("er").hidden=true;ver("f");$("ft").focus({preventScroll:true})}
 $("fm").onsubmit=function(e){e.preventDefault();var n=$("nm").value.trim(),m=$("em").value.trim(),mal=!n?"Escribe tu nombre.":!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)?"Revisa el email, parece que falta algo.":"";
 $("er").textContent=mal;$("er").hidden=!mal;if(mal){(n?$("em"):$("nm")).focus();return}
-nombre=n;document.activeElement.blur();$("sb").disabled=true;$("sb").textContent="Preparando tu ficha";var hecho=false;function sigue(){if(hecho)return;hecho=true;$("sb").disabled=false;$("sb").textContent="Ver mi ficha";ficha()}
+nombre=n;EMAIL=m;document.activeElement.blur();$("sb").disabled=true;$("sb").textContent="Preparando tu ficha";var hecho=false;function sigue(){if(hecho)return;hecho=true;$("sb").disabled=false;$("sb").textContent="Ver mi ficha";ficha()}
 var d={nombre:n,email:m,_gotcha:$("hp").value,_subject:"TEST "+R.s+"/100 · "+n+(IG?" · @"+IG:""),instagram:IG?"@"+IG:"(sin dato)",nota:R.s+" de 100",objetivo:P[0][1][A[0]],entrenando:P[1][1][A[1]],fallos:R.f.map(function(k){return Q[k][4]}).join(", "),consejos:$("ok").checked?"Sí":"No"};
 try{fetch("/api/test-ficha",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({id:LID},d))}).catch(function(){})}catch(e){}
 fetch(FORM,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)}).then(sigue,sigue);setTimeout(sigue,3500)};
@@ -196,8 +198,9 @@ function marca(id,b){$(id).querySelectorAll("button").forEach(function(x){x.clas
 function baja(id){$(id).scrollIntoView({block:"center",behavior:quieto?"auto":"smooth"})}
 function filtro(){var cu=-1;$("f2").hidden=$("fs").hidden=$("fn").hidden=true;$("qc").hidden=false;$("dm").hidden=true;
 function fin(si){$("fs").hidden=!si;$("fn").hidden=si;$("dm").hidden=!si;$("bar").hidden=!si;if(si){var w=BASE+"\nQuiero empezar: "+CU[cu].toLowerCase()+"\n\n¿Qué cambiarías tú en mi caso?";$("msg").textContent=w;$("dm").href="https://wa.me/"+WA+"?text="+encodeURIComponent(w)}baja(si?"fs":"fn")}
-pon("o1",CU.map(function(t,k){var b=el("button",t);b.onclick=function(){cu=k;marca("o1",b);marca("o2",null);$("fs").hidden=$("fn").hidden=true;$("dm").hidden=true;$("qc").hidden=true;$("bar").hidden=true;$("f2").hidden=k===2;k===2?fin(false):baja("f2")};return b}));
-pon("o2",PG.map(function(t,k){var b=el("button",t);b.onclick=function(){marca("o2",b);fin(k===0)};return b}))}
+pon("o1",CU.map(function(t,k){var b=el("button",t);b.onclick=function(){cu=k;marca("o1",b);marca("o2",null);$("fs").hidden=$("fn").hidden=true;$("dm").hidden=true;$("qc").hidden=true;$("bar").hidden=true;$("f2").hidden=k===2;if(k===2){evento({cuando:CU[k]});fin(false)}else baja("f2")};return b}));
+pon("o2",PG.map(function(t,k){var b=el("button",t);b.onclick=function(){marca("o2",b);evento({cuando:CU[cu],pago:PG[k]});fin(k===0)};return b}))}
+$("dm").addEventListener("click",function(){evento({whatsapp:"pulsado"})});
 $("qc").onclick=function(){$("bar").hidden=true;$("cs").scrollIntoView({block:"start",behavior:quieto?"auto":"smooth"});$("ch").focus({preventScroll:true})};
 $("go").onclick=function(){i=0;A=[];pinta()};$("bk").onclick=function(){if(lock)return;if(i){i--;pinta()}else ver("ini")};
 $("re").onclick=function(){i=0;A=[];calor();ver("ini")};
