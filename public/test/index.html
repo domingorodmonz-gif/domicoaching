@@ -127,6 +127,7 @@ button:disabled{opacity:.7}
 </main><div id="bar" hidden><button class="p" id="qc">Quiero que Domingo mire mi caso</button><a class="cta" id="dm" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.200s.9 2.500 1 2.700c.2.2 1.900 2.800 4.500 3.900 1.700.7 2.300.8 3.100.6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.2-.3-.2-.8-.9Z"/></svg><span>Enviar mi ficha por WhatsApp</span></a></div>
 <script>
 var WA="34614780096",FORM="https://formspree.io/f/meelpppj";
+var IG=(function(){try{var v=(new URLSearchParams(location.search).get("ig")||"").replace(/^@/,"").trim().slice(0,40);if(v&&v.indexOf("{{")<0){localStorage.setItem("dc_ig",v);return v}return localStorage.getItem("dc_ig")||""}catch(e){return ""}})();
 var P=[["¿Qué quieres cambiar?",["Ganar músculo","Bajar grasa y que se me note","Las dos cosas"]],["¿Cuánto llevas entrenando?",["Menos de 1 año","Entre 1 y 3 años","Más de 3 años"]]];
 // pregunta, titulo, por que, que hacer, resumen, peso, area
 var Q=[
@@ -165,7 +166,7 @@ $("er").hidden=true;ver("f");$("ft").focus({preventScroll:true})}
 $("fm").onsubmit=function(e){e.preventDefault();var n=$("nm").value.trim(),m=$("em").value.trim(),mal=!n?"Escribe tu nombre.":!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)?"Revisa el email, parece que falta algo.":"";
 $("er").textContent=mal;$("er").hidden=!mal;if(mal){(n?$("em"):$("nm")).focus();return}
 nombre=n;document.activeElement.blur();$("sb").disabled=true;$("sb").textContent="Preparando tu ficha";var hecho=false;function sigue(){if(hecho)return;hecho=true;$("sb").disabled=false;$("sb").textContent="Ver mi ficha";ficha()}
-var d={nombre:n,email:m,_gotcha:$("hp").value,_subject:"TEST "+R.s+"/100 · "+n,nota:R.s+" de 100",objetivo:P[0][1][A[0]],entrenando:P[1][1][A[1]],fallos:R.f.map(function(k){return Q[k][4]}).join(", "),consejos:$("ok").checked?"Sí":"No"};
+var d={nombre:n,email:m,_gotcha:$("hp").value,_subject:"TEST "+R.s+"/100 · "+n+(IG?" · @"+IG:""),instagram:IG?"@"+IG:"(sin dato)",nota:R.s+" de 100",objetivo:P[0][1][A[0]],entrenando:P[1][1][A[1]],fallos:R.f.map(function(k){return Q[k][4]}).join(", "),consejos:$("ok").checked?"Sí":"No"};
 fetch(FORM,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)}).then(sigue,sigue);setTimeout(sigue,3500)};
 function carta(n,k,ab){var q=Q[n],d;if(!ab){d=el("div",null,"k");d.append(el("span","Prioridad "+(k+1),"tg"),el("h3",q[1]),el("p",q[2]),el("p",q[3],"d"));return d}
 d=el("details",null,"k");var c=el("div");c.append(el("p",q[2]),el("p",q[3],"d"));d.append(el("summary",q[1]),c);return d}
